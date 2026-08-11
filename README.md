@@ -7,7 +7,7 @@ This project was developed as a **group project** with a focus on task managemen
 
 🔗 **Vercel:** https://team-task-manager-dusky-one.vercel.app/
 
-🔗 **GitHub:** Coming soon
+🔗 **GitHub:** https://github.com/ZahraJamshidii/team-task-manager
 
 ---
 
