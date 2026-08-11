@@ -1,0 +1,87 @@
+import { useState } from "react";
+import type { FormEvent } from "react";
+import { Link, Navigate, useNavigate } from "react-router-dom";
+
+import { useAuth } from "../../hooks/useAuth";
+
+import Input from "../../components/ui/Input";
+import Button from "../../components/ui/Button";
+
+function Login() {
+  const { currentUser, login } = useAuth();
+  const navigate = useNavigate();
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+  if (currentUser) {
+    return <Navigate to="/" replace />;
+  }
+
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setError("");
+
+    const result = login(email, password);
+
+    if (!result.ok) {
+      setError(result.error ?? "Something went wrong.");
+      return;
+    }
+
+    navigate("/");
+  }
+
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-slate-100 px-4">
+      <div className="w-full max-w-sm">
+        <h1 className="mb-8 text-center text-3xl font-bold text-emerald-600">
+          Team Task Manager
+        </h1>
+
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-5 rounded-2xl bg-white p-8 shadow-md"
+        >
+          <h2 className="text-2xl font-bold text-slate-800">Sign in</h2>
+
+          <Input
+            label="Email"
+            type="email"
+            placeholder="name@example.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+
+          <Input
+            label="Password"
+            type="password"
+            placeholder="••••••••"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+
+          {error && <p className="text-sm text-rose-600">{error}</p>}
+
+          <Button type="submit" variant="success" className="w-full">
+            Sign in
+          </Button>
+
+          <p className="text-center text-sm text-slate-500">
+            Don't have an account?{" "}
+            <Link to="/register" className="font-semibold text-emerald-600">
+              Register
+            </Link>
+          </p>
+        </form>
+
+        <p className="mt-4 text-center text-xs text-slate-400">
+          Your account is stored only in this browser.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export default Login;
