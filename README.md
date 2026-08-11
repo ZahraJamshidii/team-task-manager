@@ -5,7 +5,7 @@ This project was developed as a **group project** with a focus on task managemen
 
 ## 🚀 Live Demo
 
-🔗 **Vercel:** Coming soon
+🔗 **Vercel:** https://team-task-manager-dusky-one.vercel.app/
 
 🔗 **GitHub:** Coming soon
 
@@ -275,7 +275,7 @@ The application is deployed using **Vercel**.
 
 ### Live Demo
 
-Coming soon...
+https://team-task-manager-dusky-one.vercel.app/
 
 ---
 
